@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BelgiquePress – L’actualité belge en direct</title>
+  <meta name="description" content="BelgiquePress, le média belge d’information : politique, faits divers, économie, international, sport, société et technologie.">
+  <meta name="theme-color" content="#15191F">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BelgiquePress">
+  <meta property="og:title" content="BelgiquePress – L’actualité belge en direct">
+  <meta property="og:description" content="Le média belge d’information en ligne.">
+  <meta property="og:locale" content="fr_BE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23E32636'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3EBP%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"BelgiquePress","description":"L’actualité belge en direct","inLanguage":"fr-BE"}
+  </script>
+
+  <style>
+    /* ============ 1. Variables ============ */
+    :root {
+      --noir: #15191F;
+      --rouge: #E32636;
+      --rouge-fonce: #B81D2B;
+      --blanc: #FFFFFF;
+      --gris: #E8EAED;
+      --gris-texte: #5B6370;
+      --rayon: 6px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --largeur: 1200px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--noir);
+      background: var(--blanc);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    h1, h2, h3, p { margin: 0; }
+    button, input { font: inherit; }
+    :focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; }
+    .conteneur { width: 100%; max-width: var(--largeur); margin: 0 auto; padding: 0 16px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .lien-evitement {
+      position: absolute; left: 8px; top: -60px; z-index: 100;
+      background: var(--rouge); color: var(--blanc); padding: 10px 14px; border-radius: var(--rayon);
+    }
+    .lien-evitement:focus { top: 8px; }
+
+    /* ============ 2. Bandeau démo + barre du haut ============ */
+    .bandeau-demo {
+      background: var(--rouge); color: var(--blanc);
+      font-size: .85rem; text-align: center; padding: 8px 16px;
+    }
+    .barre-haut { background: var(--noir); color: var(--gris); font-size: .8rem; }
+    .barre-haut .conteneur {
+      display: flex; justify-content: space-between; gap: 12px; padding-top: 6px; padding-bottom: 6px;
+    }
+    .barre-haut .slogan-haut { display: none; }
+
+    /* ============ 3. En-tête ============ */
+    .entete { background: var(--blanc); border-bottom: 1px solid var(--gris); }
+    .entete .conteneur {
+      display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .logo-bp {
+      background: var(--rouge); color: var(--blanc);
+      font-family: var(--sans); font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em;
+      width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--rayon);
+    }
+    .logo-texte { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-nom { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; }
+    .logo-nom span { color: var(--rouge); }
+    .logo-slogan { font-size: .72rem; color: var(--gris-texte); display: none; }
+
+    .recherche { margin-left: auto; display: flex; flex: 1; max-width: 380px; }
+    .recherche input {
+      width: 100%; min-width: 0; padding: 10px 12px;
+      border: 1px solid #C5C9D0; border-right: 0; border-radius: var(--rayon) 0 0 var(--rayon);
+      background: var(--blanc); color: var(--noir);
+    }
+    .recherche button {
+      border: 0; background: var(--noir); color: var(--blanc); padding: 0 14px;
+      border-radius: 0 var(--rayon) var(--rayon) 0; cursor: pointer; font-weight: 600;
+    }
+    .recherche button:hover { background: var(--rouge); }
+
+    .bouton-menu {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border: 1px solid #C5C9D0; border-radius: var(--rayon);
+      background: var(--blanc); cursor: pointer; flex-shrink: 0;
+    }
+    .bouton-menu svg { width: 22px; height: 22px; }
+
+    /* ============ 4. Navigation ============ */
+    .navigation { background: var(--noir); position: sticky; top: 0; z-index: 50; }
+    .navigation ul { display: none; flex-direction: column; padding: 8px 0; }
+    .navigation.ouverte ul { display: flex; }
+    .navigation a {
+      display: block; padding: 12px 4px; color: var(--blanc); font-weight: 600; font-size: .95rem;
+      border-bottom: 3px solid transparent;
+    }
+    .navigation a:hover { color: var(--gris); border-bottom-color: var(--rouge); }
+    .navigation a[aria-current="true"] { border-bottom-color: var(--rouge); }
+
+    /* ============ 5. Une et articles secondaires ============ */
+    main { padding-bottom: 40px; }
+    .une-grille { display: grid; gap: 20px; margin-top: 24px; }
+    .carte-une { position: relative; border-radius: var(--rayon); overflow: hidden; background: var(--noir); color: var(--blanc); }
+    .carte-une img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; opacity: .9; }
+    .carte-une .texte {
+      position: absolute; inset: auto 0 0 0; padding: 48px 18px 18px;
+      background: linear-gradient(to top, rgba(21,25,31,.96) 25%, rgba(21,25,31,0));
+    }
+    .carte-une h1 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.2; margin: 8px 0; }
+    .carte-une p { font-size: .95rem; color: var(--gris); max-width: 62ch; }
+
+    .etiquette {
+      display: inline-block; background: var(--rouge); color: var(--blanc);
+      font-size: .78rem; font-weight: 700; padding: 3px 8px; border-radius: 3px;
+    }
+    .etiquette.demo { background: var(--gris); color: var(--noir); margin-left: 6px; }
+    .meta { font-size: .8rem; color: var(--gris-texte); }
+    .carte-une .meta { color: var(--gris); }
+
+    .secondaires { display: grid; gap: 14px; }
+    .secondaire { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: start; }
+    .secondaire img { width: 112px; height: 78px; object-fit: cover; border-radius: var(--rayon); }
+    .secondaire h3 { font-family: var(--serif); font-size: 1.02rem; line-height: 1.25; margin: 4px 0; }
+
+    /* ============ 6. Sections ============ */
+    .titre-section {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--serif); font-size: 1.45rem; margin: 36px 0 14px;
+      border-bottom: 2px solid var(--noir); padding-bottom: 8px;
+    }
+    .titre-section::before { content: ""; width: 6px; height: 1.4rem; background: var(--rouge); }
+    .corps { display: grid; gap: 28px; }
+
+    .filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filtre {
+      border: 1px solid #C5C9D0; background: var(--blanc); color: var(--noir);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: .9rem; font-weight: 600;
+    }
+    .filtre:hover { border-color: var(--noir); }
+    .filtre[aria-pressed="true"] { background: var(--noir); border-color: var(--noir); color: var(--blanc); }
+
+    .etat-resultats { font-size: .9rem; color: var(--gris-texte); margin-bottom: 12px; min-height: 1.4em; }
+    .grille-cartes { display: grid; gap: 22px; grid-template-columns: 1fr; }
+    .carte { display: flex; flex-direction: column; }
+    .carte img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--rayon); }
+    .carte .etiquettes { margin: 10px 0 6px; }
+    .carte h3 { font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; margin-bottom: 6px; }
+    .carte p.resume { font-size: .92rem; color: #343A44; margin-bottom: 8px; }
+    .vide { padding: 28px 16px; background: var(--gris); border-radius: var(--rayon); text-align: center; }
+    .vide button {
+      margin-top: 12px; border: 0; background: var(--rouge); color: var(--blanc);
+      padding: 10px 16px; border-radius: var(--rayon); font-weight: 700; cursor: pointer;
+    }
+
+    /* Populaires */
+    .populaires { background: var(--gris); border-radius: var(--rayon); padding: 4px 18px 18px; align-self: start; }
+    .populaires .titre-section { margin-top: 18px; }
+    .populaires ol { list-style: none; margin: 0; padding: 0; counter-reset: rang; }
+    .populaires li { counter-increment: rang; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #CDD1D7; }
+    .populaires li:last-child { border-bottom: 0; }
+    .populaires li::before {
+      content: counter(rang); font-family: var(--serif); font-weight: 700; font-size: 1.6rem; color: var(--rouge); line-height: 1;
+    }
+    .populaires h3 { font-family: var(--serif); font-size: 1rem; line-height: 1.25; margin-bottom: 4px; }
+
+    /* ============ 7. Pied de page ============ */
+    .pied { background: var(--noir); color: var(--gris); margin-top: 20px; }
+    .pied .conteneur { padding-top: 36px; padding-bottom: 20px; }
+    .pied-grille { display: grid; gap: 28px; }
+    .pied .logo-nom { color: var(--blanc); }
+    .pied h2 { font-size: 1rem; color: var(--blanc); margin-bottom: 10px; font-family: var(--sans); }
+    .pied li a { display: inline-block; padding: 5px 0; }
+    .pied li a:hover { color: var(--blanc); text-decoration: underline; }
+    .pied p { font-size: .9rem; max-width: 52ch; }
+    .pied-bas { border-top: 1px solid #343A44; margin-top: 28px; padding-top: 16px; font-size: .82rem; }
+
+    /* ============ 8. Écrans larges ============ */
+    @media (min-width: 640px) {
+      .grille-cartes { grid-template-columns: repeat(2, 1fr); }
+      .logo-slogan { display: block; }
+      .carte-une h1 { font-size: 2rem; }
+    }
+    @media (min-width: 900px) {
+      .barre-haut .slogan-haut { display: block; }
+      .bouton-menu { display: none; }
+      .navigation ul { display: flex; flex-direction: row; gap: 4px; padding: 0; overflow-x: auto; }
+      .navigation a { padding: 14px 14px; white-space: nowrap; }
+      .une-grille { grid-template-columns: 2fr 1fr; }
+      .secondaires { align-content: start; }
+      .corps { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 36px; }
+      .grille-cartes { grid-template-columns: repeat(2, 1fr); }
+      .pied-grille { grid-template-columns: 1.6fr 1fr 1fr; }
+      .carte-une h1 { font-size: 2.3rem; }
+    }
+    @media (min-width: 1100px) {
+      .grille-cartes { grid-template-columns: repeat(3, 1fr); }
+      .corps { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="bandeau-demo" role="note">
+    Version de démonstration : les articles affichés sont des exemples fictifs, pas de vraies informations.
+  </div>
+
+  <div class="barre-haut">
+    <div class="conteneur">
+      <span id="date-du-jour"></span>
+      <span class="slogan-haut">L’actualité belge en direct</span>
+    </div>
+  </div>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="#haut" aria-label="BelgiquePress, retour en haut de la page d’accueil">
+        <span class="logo-bp" aria-hidden="true">BP</span>
+        <span class="logo-texte">
+          <span class="logo-nom">Belgique<span>Press</span></span>
+          <span class="logo-slogan">L’actualité belge en direct</span>
+        </span>
+      </a>
+
+      <form class="recherche" role="search" id="formulaire-recherche">
+        <label class="sr-only" for="champ-recherche">Rechercher un article</label>
+        <input type="search" id="champ-recherche" placeholder="Rechercher un article" autocomplete="off">
+        <button type="submit">Chercher</button>
+      </form>
+
+      <button class="bouton-menu" id="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="navigation" id="navigation" aria-label="Rubriques">
+    <div class="conteneur">
+      <ul id="menu-principal"></ul>
+    </div>
+  </nav>
+
+  <main id="contenu">
+    <span id="haut"></span>
+
+    <!-- À la une -->
+    <section class="conteneur" aria-labelledby="titre-une">
+      <h2 class="sr-only" id="titre-une">À la une</h2>
+      <div class="une-grille">
+        <article class="carte-une" id="une"></article>
+        <div class="secondaires" id="secondaires"></div>
+      </div>
+    </section>
+
+    <!-- Dernières actualités + populaires -->
+    <div class="conteneur corps">
+      <section aria-labelledby="titre-dernieres" id="dernieres">
+        <h2 class="titre-section" id="titre-dernieres">Dernières actualités</h2>
+        <div class="filtres" id="filtres" role="group" aria-label="Filtrer par rubrique"></div>
+        <p class="etat-resultats" id="etat-resultats" role="status" aria-live="polite"></p>
+        <div class="grille-cartes" id="grille-cartes"></div>
+      </section>
+
+      <aside class="populaires" aria-labelledby="titre-populaires">
+        <h2 class="titre-section" id="titre-populaires">Actualités populaires</h2>
+        <ol id="liste-populaires"></ol>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="pied-grille">
+        <div>
+          <a class="logo" href="#haut" aria-label="BelgiquePress, retour en haut">
+            <span class="logo-bp" aria-hidden="true">BP</span>
+            <span class="logo-texte">
+              <span class="logo-nom">Belgique<span style="color:var(--rouge)">Press</span></span>
+            </span>
+          </a>
+          <p style="margin-top:14px">
+            L’actualité belge en direct. Les articles issus de sources externes seront présentés sous forme de résumés originaux, avec un lien vers la publication d’origine.
+          </p>
+        </div>
+        <div>
+          <h2>Rubriques</h2>
+          <ul id="pied-rubriques"></ul>
+        </div>
+        <div>
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="#haut">Haut de page</a></li>
+            <li><a href="#dernieres">Dernières actualités</a></li>
+            <li><a href="#titre-populaires">Actualités populaires</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        © <span id="annee"></span> BelgiquePress. Tous droits réservés. Contenu actuel : exemples de démonstration.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============ Données de démonstration ============
+       Pour modifier le site : changez les textes ci-dessous.
+       Tous les articles sont FICTIFS (demo: true). */
+    const RUBRIQUES = ["Belgique", "Politique", "Faits divers", "Économie", "International", "Sport", "Société", "Technologie"];
+
+    const COULEURS = {
+      "Belgique":      ["#15191F", "#E32636"],
+      "Politique":     ["#2A2F3A", "#B81D2B"],
+      "Faits divers":  ["#15191F", "#5B6370"],
+      "Économie":      ["#1D2A33", "#3D6B7A"],
+      "International": ["#1C2233", "#4A5A8A"],
+      "Sport":         ["#15191F", "#C0392B"],
+      "Société":       ["#2B2530", "#8A5A7A"],
+      "Technologie":   ["#101820", "#2F7F86"]
+    };
+
+    // heures = ancienneté de l’article de démonstration (en heures)
+    const ARTICLES = [
+      { id: 1,  rub: "Belgique",      heures: 1,   vues: 980,  titre: "Exemple de grand titre pour l’actualité à la une",
+        resume: "Texte fictif pour tester la mise en page de l’article principal. Ici apparaîtra le chapeau d’une vraie actualité belge." },
+      { id: 2,  rub: "Politique",     heures: 3,   vues: 740,  titre: "Exemple de titre politique sur deux lignes pour tester l’affichage",
+        resume: "Résumé fictif de démonstration." },
+      { id: 3,  rub: "Économie",      heures: 5,   vues: 610,  titre: "Exemple de titre économique avec un texte plus long pour vérifier la mise en page",
+        resume: "Résumé fictif de démonstration." },
+      { id: 4,  rub: "International", heures: 6,   vues: 520,  titre: "Exemple de titre international pour la colonne de droite",
+        resume: "Résumé fictif de démonstration." },
+
+      { id: 5,  rub: "Belgique",      heures: 8,   vues: 455,  titre: "Exemple : une actualité belge générale s’affichera dans cette carte",
+        resume: "Texte fictif. Les vrais résumés seront rédigés par BelgiquePress, avec un lien vers la source." },
+      { id: 6,  rub: "Politique",     heures: 10,  vues: 390,  titre: "Exemple : carte de la rubrique Politique",
+        resume: "Texte fictif pour vérifier la hauteur et la lisibilité d’une carte d’article." },
+      { id: 7,  rub: "Faits divers",  heures: 12,  vues: 870,  titre: "Exemple : carte de la rubrique Faits divers",
+        resume: "Texte fictif pour vérifier la hauteur et la lisibilité d’une carte d’article." },
+      { id: 8,  rub: "Économie",      heures: 20,  vues: 330,  titre: "Exemple : carte de la rubrique Économie",
+        resume: "Texte fictif pour vérifier la hauteur et la lisibilité d’une carte d’article." },
+      { id: 9,  rub: "International", heures: 26,  vues: 300,  titre: "Exemple : carte de la rubrique International",
+        resume: "Texte fictif pour vérifier la hauteur et la lisibilité d’une carte d’article." },
+      { id: 10, rub: "Sport",         heures: 30,  vues: 660,  titre: "Exemple : carte de la rubrique Sport",
+        resume: "Texte fictif pour vérifier la hauteur et la lisibilité d’une carte d’article." },
+      { id: 11, rub: "Société",       heures: 36,  vues: 280,  titre: "Exemple : carte de la rubrique Société",
+        resume: "Texte fictif pour vérifier la hauteur et la lisibilité d’une carte d’article." },
+      { id: 12, rub: "Technologie",   heures: 48,  vues: 260,  titre: "Exemple : carte de la rubrique Technologie",
+        resume: "Texte fictif pour vérifier la hauteur et la lisibilité d’une carte d’article." }
+    ];
+
+    /* ============ Outils ============ */
+    const $ = (id) => document.getElementById(id);
+
+    function echapper(texte) {
+      return String(texte).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    // Illustration générée (aucune photo copiée, aucun chargement externe)
+    function illustration(rub) {
+      const [c1, c2] = COULEURS[rub] || COULEURS["Belgique"];
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
+        '<rect width="800" height="500" fill="url(#g)"/>' +
+        '<circle cx="640" cy="120" r="150" fill="#fff" fill-opacity=".07"/>' +
+        '<circle cx="120" cy="430" r="190" fill="#fff" fill-opacity=".06"/>' +
+        '<text x="40" y="460" font-family="Arial,sans-serif" font-size="26" fill="#fff" fill-opacity=".8">Illustration de démonstration</text>' +
+        '</svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const formatDate = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long", year: "numeric" });
+    const formatHeure = new Intl.DateTimeFormat("fr-BE", { hour: "2-digit", minute: "2-digit" });
+
+    function datePublication(article) {
+      const d = new Date(Date.now() - article.heures * 3600 * 1000);
+      return d;
+    }
+    function texteDate(article) {
+      const d = datePublication(article);
+      return formatDate.format(d) + " à " + formatHeure.format(d);
+    }
+    function balisesMeta(article) {
+      const d = datePublication(article);
+      return '<time class="meta" datetime="' + d.toISOString() + '">' + echapper(texteDate(article)) + "</time>";
+    }
+    function etiquettes(article) {
+      return '<span class="etiquette">' + echapper(article.rub) + '</span><span class="etiquette demo">Démo</span>';
+    }
+
+    /* ============ Rendu ============ */
+    let rubriqueActive = "Toutes";
+    let requete = "";
+
+    function rendreUne() {
+      const a = ARTICLES[0];
+      $("une").innerHTML =
+        '<img src="' + illustration(a.rub) + '" width="800" height="500" alt="Illustration de démonstration pour la rubrique ' + echapper(a.rub) + '">' +
+        '<div class="texte">' + etiquettes(a) +
+        "<h1>" + echapper(a.titre) + "</h1>" +
+        "<p>" + echapper(a.resume) + "</p>" +
+        '<p style="margin-top:8px">' + balisesMeta(a) + "</p></div>";
+    }
+
+    function rendreSecondaires() {
+      $("secondaires").innerHTML = ARTICLES.slice(1, 4).map((a) =>
+        '<article class="secondaire">' +
+        '<img src="' + illustration(a.rub) + '" width="112" height="78" alt="" loading="lazy">' +
+        "<div>" + etiquettes(a) +
+        "<h3>" + echapper(a.titre) + "</h3>" + balisesMeta(a) + "</div></article>"
+      ).join("");
+    }
+
+    function rendrePopulaires() {
+      const tries = ARTICLES.slice().sort((x, y) => y.vues - x.vues).slice(0, 5);
+      $("liste-populaires").innerHTML = tries.map((a) =>
+        "<li><div>" +
+        "<h3>" + echapper(a.titre) + "</h3>" +
+        '<span class="etiquette">' + echapper(a.rub) + '</span><span class="etiquette demo">Démo</span>' +
+        "</div></li>"
+      ).join("");
+    }
+
+    function articlesFiltres() {
+      const liste = ARTICLES.slice(4);
+      const q = requete.trim().toLowerCase();
+      return liste.filter((a) => {
+        const okRub = rubriqueActive === "Toutes" || a.rub === rubriqueActive;
+        const okTexte = !q || (a.titre + " " + a.resume + " " + a.rub).toLowerCase().includes(q);
+        return okRub && okTexte;
+      });
+    }
+
+    function rendreCartes() {
+      const resultats = articlesFiltres();
+      const grille = $("grille-cartes");
+      const etat = $("etat-resultats");
+
+      if (!resultats.length) {
+        grille.innerHTML =
+          '<div class="vide" style="grid-column:1/-1"><p>Aucun article ne correspond à votre recherche.</p>' +
+          '<button type="button" id="reinitialiser">Afficher toutes les actualités</button></div>';
+        $("reinitialiser").addEventListener("click", reinitialiser);
+        etat.textContent = "0 article trouvé.";
+        return;
+      }
+
+      grille.innerHTML = resultats.map((a) =>
+        '<article class="carte">' +
+        '<img src="' + illustration(a.rub) + '" width="800" height="500" alt="Illustration de démonstration, rubrique ' + echapper(a.rub) + '" loading="lazy">' +
+        '<div class="etiquettes">' + etiquettes(a) + "</div>" +
+        "<h3>" + echapper(a.titre) + "</h3>" +
+        '<p class="resume">' + echapper(a.resume) + "</p>" +
+        balisesMeta(a) + "</article>"
+      ).join("");
+
+      const total = resultats.length;
+      const partie1 = total + (total > 1 ? " articles" : " article");
+      const partie2 = rubriqueActive === "Toutes" ? "" : " dans " + rubriqueActive;
+      etat.textContent = partie1 + partie2 + (requete.trim() ? " pour « " + requete.trim() + " »" : "") + ".";
+    }
+
+    function rendreFiltres() {
+      const noms = ["Toutes"].concat(RUBRIQUES);
+      $("filtres").innerHTML = noms.map((n) =>
+        '<button type="button" class="filtre" data-rub="' + echapper(n) + '" aria-pressed="' + (n === rubriqueActive) + '">' + echapper(n) + "</button>"
+      ).join("");
+    }
+
+    function rendreMenus() {
+      $("menu-principal").innerHTML =
+        '<li><a href="#haut" data-rub="Toutes">Accueil</a></li>' +
+        RUBRIQUES.map((r) => '<li><a href="#dernieres" data-rub="' + echapper(r) + '">' + echapper(r) + "</a></li>").join("");
+      $("pied-rubriques").innerHTML =
+        RUBRIQUES.map((r) => '<li><a href="#dernieres" data-rub="' + echapper(r) + '">' + echapper(r) + "</a></li>").join("");
+    }
+
+    function marquerMenuActif() {
+      document.querySelectorAll("#menu-principal a").forEach((lien) => {
+        const actif = lien.dataset.rub === rubriqueActive && (rubriqueActive !== "Toutes" || true);
+        if (actif) lien.setAttribute("aria-current", "true");
+        else lien.removeAttribute("aria-current");
+      });
+    }
+
+    function choisirRubrique(nom) {
+      rubriqueActive = nom;
+      rendreFiltres();
+      rendreCartes();
+      marquerMenuActif();
+    }
+
+    function reinitialiser() {
+      requete = "";
+      $("champ-recherche").value = "";
+      choisirRubrique("Toutes");
+    }
+
+    /* ============ Événements ============ */
+    function fermerMenu() {
+      $("navigation").classList.remove("ouverte");
+      const b = $("bouton-menu");
+      b.setAttribute("aria-expanded", "false");
+      b.setAttribute("aria-label", "Ouvrir le menu");
+    }
+
+    $("bouton-menu").addEventListener("click", () => {
+      const nav = $("navigation");
+      const ouvert = nav.classList.toggle("ouverte");
+      $("bouton-menu").setAttribute("aria-expanded", String(ouvert));
+      $("bouton-menu").setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+    });
+
+    document.addEventListener("click", (e) => {
+      const cible = e.target.closest("[data-rub]");
+      if (!cible) return;
+      const nom = cible.dataset.rub;
+      if (cible.tagName === "A") {
+        // Les liens de rubrique filtrent les articles puis défilent vers la liste
+        if (nom === "Toutes") { requete = ""; $("champ-recherche").value = ""; }
+        choisirRubrique(nom);
+        fermerMenu();
+      } else if (cible.classList.contains("filtre")) {
+        choisirRubrique(nom);
+      }
+    });
+
+    $("champ-recherche").addEventListener("input", (e) => {
+      requete = e.target.value;
+      rendreCartes();
+    });
+
+    $("formulaire-recherche").addEventListener("submit", (e) => {
+      e.preventDefault();
+      requete = $("champ-recherche").value;
+      rendreCartes();
+      $("dernieres").scrollIntoView();
+      fermerMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fermerMenu();
+    });
+
+    /* ============ Démarrage ============ */
+    $("date-du-jour").textContent = new Intl.DateTimeFormat("fr-BE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+    $("annee").textContent = new Date().getFullYear();
+
+    rendreMenus();
+    rendreUne();
+    rendreSecondaires();
+    rendrePopulaires();
+    rendreFiltres();
+    rendreCartes();
+    marquerMenuActif();
+  </script>
+</body>
+</html>
